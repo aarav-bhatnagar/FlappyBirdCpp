@@ -1,0 +1,16 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build flappy",
+      "type": "shell",
+      "command": "call \"C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools\\VC\\Auxiliary\\Build\\vcvars64.bat\" >nul && cl /std:c++17 /EHsc /W4 /MD src\\main.cpp /Fe:flappy.exe /I external\\SFML-3.1.0\\include /link /LIBPATH:external\\SFML-3.1.0\\lib sfml-graphics.lib sfml-window.lib sfml-system.lib",
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "shell": { "executable": "cmd.exe", "args": ["/d", "/c"] }
+      },
+      "problemMatcher": ["$msCompile"],
+      "group": { "kind": "build", "isDefault": true }
+    }
+  ]
+}

@@ -1,5 +1,6 @@
-﻿*.exe
+*.exe
 *.obj
-*.ilk
 *.pdb
-.vscode/
+*.ilk
+*.dll
+external/
