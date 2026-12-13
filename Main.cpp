@@ -2,9 +2,8 @@
 
 using namespace std;
 
-int main()
-{
-    cout << "Hello World";
+int main() {
+    cout << "Flappy Bird in C++";
 
     return 0;
 }
