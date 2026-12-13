@@ -37,6 +37,8 @@ namespace Settings {
     //Opening menu
     const float bobAmplitude = 50.0f;   // pixels
     const float bobSpeed = 4.0f;        // radians per second
+
+    const float restartDelay = 0.8f;  
 }
 
 template <typename T>
@@ -125,6 +127,7 @@ private:
     void gameOver() {
         state = State::GameOver;
         scoreText.setPosition({ Settings::width / 2.0f, 550 });
+        gameOverTimer = 0;
     }
 
     void updateScoreText() {
@@ -138,7 +141,7 @@ private:
         } else if (state == State::Playing) {
             //Jump
             velocity = -Settings::jumpVelocity;
-        } else {
+        } else if (gameOverTimer >= Settings::restartDelay) {
             //Game over
             reset();
         }
@@ -171,7 +174,13 @@ private:
             birdSprite.setPosition(pos);
             return;
         }
-        if (state != State::Playing) return;
+
+        if (state == State::GameOver) {
+            gameOverTimer += dt;
+            return;
+        }
+        
+        //State must be playing
 
         //Gravity (velocity first, then position)
         velocity += Settings::acceleration * dt;
@@ -311,6 +320,7 @@ private:
     enum class State { Waiting, Playing, GameOver };
     State state = State::Waiting;
     float bobTime = 0;
+    float gameOverTimer = 0;
 };
 
 int main() {
